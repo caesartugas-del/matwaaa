@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="kertas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matematika Wajib Kelas XII — Kaidah Pencacahan &amp; Peluang</title>
+  <meta name="description" content="Diktat pembelajaran dan latihan soal Matematika Wajib Kelas XII: Kaidah Pencacahan, Ruang Sampel, dan Teori Peluang berdasarkan 15 indikator kisi-kisi.">
+
+  <!-- KaTeX untuk Tipografi Matematis -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Lembar Gaya Editorial Monokrom -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="editorial-wrapper">
+
+    <!-- Header Dokumen Editorial -->
+    <header class="editorial-header">
+      <div class="header-top-row">
+        <div>
+          <div class="publication-meta">Diktat Persiapan Evaluasi • Matematika Wajib Kelas XII</div>
+          <h1 class="site-title">Kaidah Pencacahan &amp; Teori Peluang</h1>
+          <p class="site-subtitle">Kompilasi Materi Pokok, Contoh Soal Terperinci, dan Latihan Uji Kompetensi (15 Indikator)</p>
+        </div>
+
+        <div class="header-utility-actions">
+          <button class="utility-btn" id="btn-theme-toggle" onclick="toggleTheme()" title="Alihkan tampilan antara Mode Kertas dan Mode Tinta Malam">
+            Tema: Kertas
+          </button>
+          <button class="utility-btn" id="btn-sound-toggle" onclick="toggleSound()" title="Aktifkan atau matikan bunyi umpan balik">
+            Suara: Bisu
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Utama Bernomor Romawi -->
+      <nav class="nav-tabs-bar" aria-label="Navigasi Utama">
+        <button class="nav-tab-btn active" data-tab="study" onclick="switchTab('study')">
+          I. Materi &amp; Pembahasan (15 Kisi-Kisi)
+        </button>
+        <button class="nav-tab-btn" data-tab="quiz" onclick="switchTab('quiz')">
+          II. Latihan Kuis (15 Soal)
+        </button>
+        <button class="nav-tab-btn" data-tab="formulas" onclick="switchTab('formulas')">
+          III. Ikhtisar Rumus
+        </button>
+      </nav>
+    </header>
+
+    <!-- Abstrak / Pengantar Ringkas -->
+    <section class="abstract-box">
+      <div class="abstract-title">Pengantar Sistematika</div>
+      <p class="abstract-text">
+        Lembar kerja ini disusun berdasarkan lima belas butir kisi-kisi resmi mata pelajaran Matematika Wajib, mencakup prinsip pencacahan bertahap dan alternatif, notasi faktorial, permutasi, kombinasi, konstruksi ruang sampel, kejadian majemuk, frekuensi harapan, peluang komplemen, serta peluang kejadian bersyarat. Setiap pasal menyajikan landasan teori terlebih dahulu, diikuti contoh soal beserta penyelesaian langkah demi langkah, dan diakhiri dengan tautan langsung menuju butir latihan kuis sejenis.
+      </p>
+      <div class="abstract-meta-strip">
+        <span>Cakupan: 15 Pokok Bahasan (§ 01 – § 15)</span>
+        <span>Evaluasi: 15 Butir Soal Pilihan Ganda (A–E)</span>
+        <span>Referensi: Ikhtisar Teorema &amp; Rumus Baku</span>
+      </div>
+    </section>
+
+    <!-- Bilah Pencarian & Filter Kategori (Tab I) -->
+    <div class="filter-controls-bar" id="study-filter-bar">
+      <div class="search-input-wrap">
+        <label for="search-input-field" class="search-label">Cari</label>
+        <input type="text" id="search-input-field" class="editorial-search-input" placeholder="Kata kunci konsep, permutasi, peluang bersyarat...">
+      </div>
+
+      <div class="category-filter-group" role="group" aria-label="Saring Pokok Bahasan">
+        <button class="cat-filter-btn active" data-cat="all" onclick="setCategoryFilter('all')">
+          Semua [15]
+        </button>
+        <button class="cat-filter-btn" data-cat="pencacahan" onclick="setCategoryFilter('pencacahan')">
+          I. Kaidah Pencacahan [1–7]
+        </button>
+        <button class="cat-filter-btn" data-cat="kejadian" onclick="setCategoryFilter('kejadian')">
+          II. Ruang Sampel &amp; Kejadian [8–11]
+        </button>
+        <button class="cat-filter-btn" data-cat="peluang" onclick="setCategoryFilter('peluang')">
+          III. Teori Peluang [12–15]
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB I: MATERI, CONTOH SOAL & PEMBAHASAN -->
+    <main id="view-study">
+      <div class="study-section-header">
+        <h2>Daftar Pokok Bahasan &amp; Contoh Soal</h2>
+        <span class="study-count-label" id="study-count-label">Menampilkan 15 dari 15 pokok bahasan</span>
+      </div>
+
+      <div class="chapter-list" id="study-chapters-container">
+        <!-- Diisi oleh renderStudyCards() di app.js -->
+      </div>
+    </main>
+
+    <!-- TAB II: LATIHAN KUIS INTERAKTIF -->
+    <section id="view-quiz" style="display: none;">
+      <div class="quiz-controls-strip">
+        <div class="quiz-mode-group">
+          <button class="mode-btn active" data-mode="practice" onclick="setQuizMode('practice')">
+            Mode Latihan Mandiri (Koreksi Langsung)
+          </button>
+          <button class="mode-btn" data-mode="exam" onclick="setQuizMode('exam')">
+            Mode Simulasi Ujian (30 Menit)
+          </button>
+        </div>
+
+        <div class="quiz-status-group">
+          <span class="status-badge tabular-nums" id="quiz-progress-text">Terjawab: 0 / 15</span>
+          <span class="timer-badge tabular-nums" id="quiz-timer-box" style="display: none;">
+            <span id="quiz-timer-text">Sisa Waktu: 30:00</span>
+          </span>
+          <button class="submit-exam-btn" id="quiz-submit-btn" onclick="submitExam()" style="display: none;">
+            Kumpulkan Jawaban
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-grid-layout">
+        <!-- Panel Soal Aktif -->
+        <div class="quiz-question-card" id="quiz-main-card">
+          <div class="quiz-q-header">
+            <div class="quiz-q-title tabular-nums" id="quiz-num-display">Soal 1 dari 15</div>
+            <span class="category-tag" id="quiz-cat-badge">I. Kaidah Pencacahan</span>
+          </div>
+
+          <div class="quiz-q-body" id="quiz-prompt-text">
+            Memuat butir soal...
+          </div>
+
+          <div class="options-list" id="quiz-options-wrapper">
+            <!-- Pilihan A-E diisi oleh renderQuizQuestion() -->
+          </div>
+
+          <div class="quiz-hint-panel" id="quiz-hint-box" style="display: none;"></div>
+
+          <div class="quiz-feedback-panel" id="quiz-feedback-box" style="display: none;"></div>
+
+          <div class="quiz-footer-actions">
+            <div class="action-btn-group">
+              <button class="mono-btn" onclick="toggleHint()">Petunjuk</button>
+              <button class="mono-btn" id="btn-quiz-flag" onclick="toggleFlag()">Tandai Ragu-ragu</button>
+            </div>
+
+            <div class="action-btn-group">
+              <button class="mono-btn" id="btn-quiz-prev" onclick="navigateQuiz(-1)">← Sebelumnya</button>
+              <button class="mono-btn mono-btn-primary" id="btn-quiz-next" onclick="navigateQuiz(1)">Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Indeks Nomor Soal 1-15 -->
+        <aside class="quiz-index-sidebar">
+          <div class="sidebar-title-row">
+            <h3>Indeks Soal</h3>
+            <span style="font-size: 0.84rem; font-style: italic; color: var(--ink-muted);">1 – 15</span>
+          </div>
+
+          <div class="q-numbers-grid" id="nav-numbers-grid">
+            <!-- 15 tombol nomor diisi oleh renderQuizGrid() -->
+          </div>
+
+          <div class="sidebar-legend">
+            <div class="legend-item">
+              <span class="legend-swatch" style="border: 2px solid var(--border-strong); background: var(--bg-page);"></span>
+              <span>Butir soal aktif saat ini</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: var(--ink-primary); border: 1px solid var(--border-strong);"></span>
+              <span>Jawaban benar (latihan) / sudah dijawab</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="border: 1px dashed var(--border-strong); background: var(--bg-subtle);"></span>
+              <span>Jawaban kurang tepat (garis putus-putus)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="position: relative; border: 1px solid var(--border-medium); background: var(--bg-page);">
+                <span style="position: absolute; top: 1px; right: 1px; width: 5px; height: 5px; background: var(--ink-primary);"></span>
+              </span>
+              <span>Ditandai ragu-ragu (tanda sudut)</span>
+            </div>
+          </div>
+
+          <button class="mono-btn" style="width: 100%;" onclick="resetQuiz()">
+            Ulangi Kuis dari Awal
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB III: IKHTISAR RUMUS -->
+    <section id="view-formulas" style="display: none;">
+      <div class="study-section-header">
+        <h2>Ikhtisar Rumus &amp; Teorema Baku</h2>
+        <span class="study-count-label">Rujukan cepat seluruh kaidah pencacahan dan teori peluang</span>
+      </div>
+
+      <div class="formulas-container" id="formulas-container">
+        <!-- Diisi oleh renderFormulaSheet() -->
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <span>Matematika Wajib Kelas XII — Kaidah Pencacahan &amp; Peluang</span>
+      <span>Disusun untuk Pembelajaran Mandiri &amp; Persiapan Evaluasi Akhir</span>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: LEMBAR HASIL EVALUASI -->
+  <div class="modal-overlay" id="score-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-heading-title">
+    <div class="eval-modal-card">
+      <div class="eval-modal-header">
+        <h3 id="modal-heading-title">Lembar Hasil Evaluasi</h3>
+      </div>
+
+      <div class="eval-score-box">
+        <div class="eval-score-value tabular-nums" id="modal-score-val">0</div>
+        <div class="eval-score-sub">Skor Akhir (Skala 0 – 100)</div>
+      </div>
+
+      <div class="eval-grade-summary">
+        <h4 id="modal-grade-title">Hasil Evaluasi</h4>
+        <p id="modal-grade-desc">Ringkasan capaian pengerjaan soal latihan.</p>
+      </div>
+
+      <div class="eval-metrics-row">
+        <div class="eval-metric-cell">
+          <div class="eval-metric-num tabular-nums" id="modal-metric-correct">0</div>
+          <div class="eval-metric-lbl">Benar</div>
+        </div>
+        <div class="eval-metric-cell">
+          <div class="eval-metric-num tabular-nums" id="modal-metric-incorrect">0</div>
+          <div class="eval-metric-lbl">Salah</div>
+        </div>
+        <div class="eval-metric-cell">
+          <div class="eval-metric-num tabular-nums" id="modal-metric-unanswered">0</div>
+          <div class="eval-metric-lbl">Kosong</div>
+        </div>
+      </div>
+
+      <div class="eval-breakdown-list" id="modal-category-breakdown"></div>
+
+      <div class="eval-modal-actions">
+        <button class="mono-btn mono-btn-primary" onclick="closeModal()">Periksa Lembar Jawaban</button>
+        <button class="mono-btn" onclick="resetQuiz()">Ulangi Ujian</button>
+        <button class="mono-btn" onclick="closeModal(); switchTab('study');">Kembali ke Materi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Berkas Data & Pengendali Aplikasi -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
